@@ -1,87 +1,117 @@
-/**
- *  ✔️  cookie‑banner.js ( versione “pulita” )
- *
- *  •  IIFE + strict mode: niente polluting globals
- *  •  Funzioni di supporto per cookie + consent
- *  •  Gestione della mappa e di Google Analytics
- *  •  Accessibilità: animazione di “show”/“hide” con `transition`
- *  •  Se il cookie è già presente, tutto avviene in automatico
- */
-
 (() => {
   "use strict";
 
-  /* --------------------------------------------------------------
-   *  1️⃣  Configuration
-   * -------------------------------------------------------------- */
-  const CONSENT_COOKIE  = "cookie_consent";
-  const CONSENT_VALUE   = "true";
-  const CONSENT_DAYS    = 365;            // 1 anno
-  const COOKIE_SAMESITE = "Lax";          // “None/Strict” se vuoi HTTPS
-
-  /* --------------------------------------------------------------
-   *  2️⃣  Helper:  Cookie set / get
-   * -------------------------------------------------------------- */
-  const setCookie = (name, value, days, sameSite = "Lax") => {
-    const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
-    document.cookie = `${name}=${value}; expires=${expires}; path=/; SameSite=${sameSite}`;
-  };
-
-  const getCookie = name =>
-    document.cookie
-      .split("; ")
-      .find(row => row.startsWith(`${name}=`))
-      ?.split("=")[1] ?? null;
-
-  const hasConsented = () => getCookie(CONSENT_COOKIE) === CONSENT_VALUE;
-
-  /* --------------------------------------------------------------
-   *  3️⃣  Cookie‑banner & controls
-   * -------------------------------------------------------------- */
+  const measurementId = "G-8LV9YVCWNT";
   const banner = document.getElementById("cookie-banner");
-  const acceptBtn = document.getElementById("cookie-accept-btn");
+  const options = document.getElementById("cookie-options");
+  const settings = document.getElementById("cookie-settings");
+  const analytics = document.getElementById("allow-analytics");
+  const maps = document.getElementById("allow-maps");
+  const frame = document.querySelector(".map-container iframe");
+  const key = "guerrini_cookie_v2";
+  let tagStarted = false;
+  let returnFocus;
 
-  /* show / hide helper (uses the `.show` class defined in CSS) */
-  const showBanner = () => banner?.classList.add("show");
-  const hideBanner = () => banner?.classList.remove("show");
+  function readChoice() {
+    const value = document.cookie.split("; ").find(entry => entry.startsWith(key + "="));
+    const bits = value?.slice(key.length + 1);
+    return /^[01]{2}$/.test(bits) ? { analytics: bits[0] === "1", maps: bits[1] === "1" } : null;
+  }
 
-  /* --------------------------------------------------------------
-   *  4️⃣  Analytics + Map
-   * -------------------------------------------------------------- */
-  const activateAnalytics = () => {
-    if (typeof gtag === "function") {
-      gtag("consent", "update", { analytics_storage: "granted" });
-      console.debug("✅  Consenso GA attivato");
+  function clearAnalyticsCookies() {
+    const names = document.cookie.split("; ").map(item => item.split("=")[0]);
+    const parentDomain = location.hostname.replace(/^www\./, "");
+    for (const name of names.filter(name => name === "_ga" || name.startsWith("_ga_"))) {
+      const expired = name + "=; Path=/; Max-Age=0";
+      document.cookie = expired;
+      document.cookie = expired + "; Domain=" + location.hostname;
+      document.cookie = expired + "; Domain=" + parentDomain;
     }
-  };
+  }
 
-  const loadMap = () => {
-    const iframe = document.querySelector("iframe[data-src]");
-    if (iframe && iframe.dataset.src && !iframe.src) {
-      iframe.src = iframe.dataset.src;
-    }
-  };
-
-  /* --------------------------------------------------------------
-   *  5️⃣  Event handlers
-   * -------------------------------------------------------------- */
-  document.addEventListener("DOMContentLoaded", () => {
-    /* 5.1  Se l’utente ha già accettato → subito tutto */
-    if (hasConsented()) {
-      loadMap();
-      activateAnalytics();
-      return; // nessun banner
-    }
-
-    /* 5.2  Mostra banner se non è stato accettato */
-    showBanner();
-
-    /* 5.3  Accetta → salva cookie, nascondi banner, carica mappa & GA */
-    acceptBtn?.addEventListener("click", () => {
-      setCookie(CONSENT_COOKIE, CONSENT_VALUE, CONSENT_DAYS, COOKIE_SAMESITE);
-      hideBanner();
-      loadMap();
-      activateAnalytics();
+  function startAnalytics() {
+    if (tagStarted) return;
+    tagStarted = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage: "granted", ad_storage: "denied",
+      ad_user_data: "denied", ad_personalization: "denied"
     });
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, {
+      allow_google_signals: false, allow_ad_personalization_signals: false
+    });
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    document.head.append(tag);
+  }
+
+  function applyChoice(choice) {
+    const enabled = choice?.analytics === true;
+    window["ga-disable-" + measurementId] = !enabled;
+    if (enabled) startAnalytics();
+    else clearAnalyticsCookies();
+
+    if (choice?.maps) {
+      frame.hidden = false;
+      if (!frame.hasAttribute("src")) frame.src = frame.dataset.src;
+    } else {
+      frame.hidden = true;
+      frame.removeAttribute("src");
+    }
+  }
+
+  let choice = readChoice();
+  function showPreferences(expanded) {
+    analytics.checked = choice?.analytics === true;
+    maps.checked = choice?.maps === true;
+    options.hidden = !expanded;
+    settings.setAttribute("aria-expanded", String(expanded));
+    banner.hidden = false;
+  }
+
+  function save(allowAnalytics, allowMaps) {
+    choice = { analytics: allowAnalytics, maps: allowMaps };
+    const bits = Number(allowAnalytics).toString() + Number(allowMaps);
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = key + "=" + bits + "; Path=/; Max-Age=15552000; SameSite=Lax" + secure;
+    applyChoice(choice);
+    banner.hidden = true;
+    (returnFocus || document.querySelector(".logo")).focus({ preventScroll: true });
+    returnFocus = null;
+  }
+
+  document.getElementById("cookie-accept").addEventListener("click", () => save(true, true));
+  document.getElementById("cookie-reject").addEventListener("click", () => save(false, false));
+  document.getElementById("cookie-save").addEventListener("click", () => save(analytics.checked, maps.checked));
+  settings.addEventListener("click", () => {
+    const expanded = options.hidden;
+    options.hidden = !expanded;
+    settings.setAttribute("aria-expanded", String(expanded));
+    if (expanded) analytics.focus();
   });
+  const reopen = document.getElementById("cookie-reopen");
+  reopen.hidden = false;
+  reopen.addEventListener("click", () => {
+    returnFocus = reopen;
+    showPreferences(true);
+    analytics.focus();
+  });
+
+  applyChoice(choice);
+  if (!choice) showPreferences(false);
+
+  function refreshChoice() {
+    if (document.hidden || location.protocol === "file:") return;
+    const stored = readChoice();
+    if (stored?.analytics === choice?.analytics && stored?.maps === choice?.maps) return;
+    choice = stored;
+    applyChoice(choice);
+    if (!choice) showPreferences(false);
+    else if (!banner.hidden) showPreferences(!options.hidden);
+  }
+  document.addEventListener("visibilitychange", refreshChoice);
+  window.addEventListener("pageshow", refreshChoice);
 })();

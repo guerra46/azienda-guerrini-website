@@ -1,121 +1,87 @@
-/**
- *  ✔️  script.js (Versione “pulita”)
- *
- *  1️⃣  IIFE + strict mode → blocca il polluting del global scope.
- *  2️⃣  Funzione `initCarousel()` → logica per il widget prenotazioni.
- *  3️⃣  Opzionali: sezione mezzene, form‑submit confirmation.
- *  4️⃣  `DOMContentLoaded` → avviamo tutto.
- */
-
 (() => {
   "use strict";
 
-  /* ------------------------------------------------------------------
-   *  1️⃣  Utility: calcolo del gap di un container in pixel
-   * ------------------------------------------------------------------ */
-  const getGap = el => {
-    if (!el) return 0;
-    const gapValue = getComputedStyle(el).gap;
-    return parseFloat(gapValue) || 0;
-  }
+  function initBookingChoice() {
+    const group = document.querySelector(".prenotazioni-scelta");
+    if (!group) return;
+    const buttons = group.querySelectorAll("button[aria-controls]");
 
-  /* ------------------------------------------------------------------
-   *  2️⃣  Carousel di prenotazioni
-   * ------------------------------------------------------------------ */
-  const initCarousel = () => {
-    // MODIFICA: Selezioniamo il nuovo contenitore genitore "wrapper"
-    const wrapper = document.querySelector(".prenotazioni-wrapper");
-    if (!wrapper) return;
-
-    const container = wrapper.querySelector(".prenotazioni-container");
-    const prevBtn   = wrapper.querySelector(".scroll-arrow.prev");
-    const nextBtn   = wrapper.querySelector(".scroll-arrow.next");
-
-    if (!(container && prevBtn && nextBtn)) return;
-
-    /* Quantità da scorrere = larghezza box + gap tra i box */
-    const getScrollAmount = () => {
-      const box = container.querySelector(".prenotazione-box");
-      const gap = getGap(container);
-      return box ? box.offsetWidth + gap : 0;
-    };
-
-    /* -------------------- Animazione al click --------------------- */
-    const scroll = dir => {
-        const amount = getScrollAmount();
-        if (amount > 0) {
-            container.scrollBy({
-                left: amount * dir,
-                behavior: "smooth"
-            });
-        }
-    };
-
-    prevBtn.addEventListener("click", () => scroll(-1));
-    nextBtn.addEventListener("click", () => scroll(1));
-
-    /* -------------------- Stato pulsanti (Opzionale ma utile) ----------------------- */
-    const updateArrows = () => {
-      // Tolleranza di 1px per evitare errori di arrotondamento
-      const atStart = container.scrollLeft <= 0;
-      const atEnd   = container.scrollLeft + container.clientWidth >= container.scrollWidth - 1;
-
-      prevBtn.disabled = atStart;
-      nextBtn.disabled = atEnd;
-      
-      // Aggiungiamo uno stile per rendere visibile lo stato disabilitato
-      prevBtn.style.opacity = atStart ? '0.5' : '1';
-      nextBtn.style.opacity = atEnd ? '0.5' : '1';
-    };
-
-    container.addEventListener("scroll", updateArrows);
-    // Chiamata iniziale per impostare lo stato corretto all'avvio
-    // Usiamo un piccolo timeout per dare al browser il tempo di calcolare le dimensioni
-    setTimeout(updateArrows, 100);
-  };
-
-  /* ------------------------------------------------------------------
-   *  3️⃣  Sezione mezzene stagionale (opzionale, commentato)
-   * ------------------------------------------------------------------ */
-  /*  
-  const sezioneMezzene = document.getElementById('sezione-mezzene-stagionale');
-  if (sezioneMezzene) {
-    const oggi   = new Date();
-    const month  = oggi.getMonth();   // 0 = Gennaio
-    if (month >= 10 || month <= 2) {
-      sezioneMezzene.style.display = 'block';
+    function select(active) {
+      for (const button of buttons) {
+        const selected = button === active;
+        button.setAttribute("aria-pressed", String(selected));
+        const panel = document.getElementById(button.getAttribute("aria-controls"));
+        panel.classList.toggle("prenotazione-inattiva", !selected);
+      }
     }
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => select(button));
+    }
+    select(buttons[0]);
+    group.hidden = false;
   }
-  */
 
-  /* ------------------------------------------------------------------
-   *  4️⃣  Gestione submit / conferma (opzionale, commentato)
-   * ------------------------------------------------------------------ */
-  /*
-  function handleFormSubmit(formId, confermaId) {
-    const form = document.getElementById(formId);
-    const conferma = document.getElementById(confermaId);
-    if (!form || !conferma) return;
 
-    form.addEventListener('submit', e => {
-      e.preventDefault();                // evita l’invio default
-      form.style.display   = 'none';
-      conferma.style.display = 'block';
-      // → qui potresti fare un fetch al tuo backend
+  function initPorkQuantity() {
+    const form = document.getElementById("form-mezzene");
+    const select = document.getElementById("mezzene-quantita");
+    const other = document.getElementById("quantita-altra");
+    const details = document.getElementById("quantita-personalizzata");
+    const whole = document.getElementById("maiali-interi");
+    const half = document.getElementById("mezzena-extra");
+
+    function update() {
+      details.hidden = details.disabled = !other.selected;
+      whole.min = half.checked ? "1" : "2";
+    }
+
+    other.disabled = false;
+    select.addEventListener("change", update);
+    half.addEventListener("change", update);
+    window.addEventListener("pageshow", update);
+    form.addEventListener("formdata", ({ formData }) => {
+      if (!other.selected) return;
+      const count = whole.valueAsNumber;
+      const total = 2 * count + Number(half.checked);
+      const description = count === 1 ? "1 maiale intero" : count + " maiali interi";
+      formData.set("quantita", description + (half.checked ? " e mezzo" : "") + " (" + total + " mezzene)");
     });
+    update();
   }
 
-  handleFormSubmit('form-mezzene', 'mezzene-conferma');
-  handleFormSubmit('form-salumi', 'salumi-conferma');
-  handleFormSubmit('form-contatti', 'contatti-conferma');
-  */
 
-  /* ------------------------------------------------------------------
-   *  5️⃣  Avvio alla fine del DOM
-   * ------------------------------------------------------------------ */
+  function initSalumiForm() {
+    const form = document.getElementById("form-salumi");
+    if (!form) return;
+
+    const quantities = Array.from(form.querySelectorAll(".form-product-list input"));
+    const error = document.getElementById("salumi-quantita-errore");
+    const hasProduct = () => quantities.some(input => input.valueAsNumber > 0);
+
+    form.addEventListener("submit", event => {
+      if (hasProduct()) return;
+
+      event.preventDefault();
+      error.hidden = false;
+      quantities[0].setAttribute("aria-describedby", error.id);
+      quantities[0].focus();
+    });
+
+    form.addEventListener("input", () => {
+      if (!error.hidden && hasProduct()) {
+        error.hidden = true;
+        quantities[0].removeAttribute("aria-describedby");
+      }
+    });
+
+    form.querySelector('button[type="submit"]').disabled = false;
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    initCarousel();                // attiva il carousel
-    // altre funzioni possono essere chiamate qui se necessarie
+    initBookingChoice();
+    initPorkQuantity();
+    initSalumiForm();
   });
 
 })();   // Fin del IIFE

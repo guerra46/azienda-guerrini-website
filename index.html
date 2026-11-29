@@ -11,12 +11,16 @@
   <meta name="keywords" content="azienda agricola brescia, salumi tipici bresciani, vendita diretta salumi, salame nostrano, coppa, pancetta, cotechino, mezzene di maiale">
 
   <!-- Canonical & Social Preview -->
-  <link rel="canonical" href="https://www.aziendaagricolaguerrini.it/">
+  <link rel="canonical" href="https://www.aziendagricolaguerrini.it/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Azienda Agricola Guerrini – Salumi tipici bresciani">
   <meta property="og:description" content="Produzione e vendita diretta di salumi nostrani bresciani a km 0. Scopri la tradizione e la genuinità dei nostri prodotti artigianali.">
-  <meta property="og:url" content="https://www.aziendaagricolaguerrini.it/">
-  <meta property="og:image" content="https://www.aziendaagricolaguerrini.it/images/og-cover.jpg">
+  <meta property="og:url" content="https://www.aziendagricolaguerrini.it/">
+  <meta property="og:image" content="https://www.aziendagricolaguerrini.it/images/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo di Azienda Agricola Guerrini e salame affettato di Bagnolo Mella.">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Structured Data (schema.org) -->
@@ -25,8 +29,8 @@
     "@context": "https://schema.org",
     "@type": "FoodEstablishment",
     "name": "Azienda Agricola Guerrini",
-    "image": "https://www.aziendaagricolaguerrini.it/images/og-cover.jpg",
-    "url": "https://www.aziendaagricolaguerrini.it/",
+    "image": "https://www.aziendagricolaguerrini.it/images/og-cover.jpg",
+    "url": "https://www.aziendagricolaguerrini.it/",
     "telephone": "+393338247310",
     "email": "az.agr.guerrini@hotmail.com",
     "address": {
@@ -34,7 +38,7 @@
       "streetAddress": "Via Poncarale 4",
       "addressLocality": "Bagnolo Mella",
       "addressRegion": "BS",
-      "postalCode": "25044",
+      "postalCode": "25021",
       "addressCountry": "IT"
     },
     "priceRange": "$$",
@@ -47,25 +51,21 @@
        2. Optimized Asset Loading
   ============================================================== -->
   <!-- Preload condizionale per l'immagine Hero -->
-  <link rel="preload" as="image" href="images/campi2-mobile.webp" fetchpriority="high" media="(max-width: 768px)">
-  <link rel="preload" as="image" href="images/campi2.webp" fetchpriority="high" media="(min-width: 769px)">
+  <link rel="preload" as="image" href="images/campi2-mobile-640.webp" fetchpriority="high" media="(max-width: 480px)">
+  <link rel="preload" as="image" href="images/campi2-mobile.webp" fetchpriority="high" media="(480px < width <= 768px)">
+  <link rel="preload" as="image" href="images/campi2.webp" fetchpriority="high" media="(width > 768px)">
 
   <!-- Preconnect ai domini esterni più importanti -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- MODIFICA: Aggiunto preconnect per Font Awesome -->
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
-  <!-- Carica i font e le icone in modo non bloccante -->
+  <!-- Carica i font in modo non bloccante -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
   
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@400;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   </noscript>
 
   <!-- ==============================================================
@@ -83,17 +83,6 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="shortcut icon" href="/favicon.ico">
-
-  <!-- ==============================================================
-       5. Analytics (gtag.js)
-  ============================================================== -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LV9YVCWNT"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-8LV9YVCWNT');
-  </script>
 
 </head>
 <body>
@@ -200,32 +189,53 @@
     <section id="prenotazioni" class="content-section" role="region" aria-labelledby="section-title-prenotazioni">
       <div class="container">
         <h2 id="section-title-prenotazioni" class="section-title">Prenota i Nostri Salumi a Km 0</h2>
-        <p class="section-subtitle">Scegli cosa prenotare: le nostre mezzene di maiale o i salumi artigianali.</p>
+        <p class="section-subtitle">Scegli i salumi oppure il maiale intero o a metà e inviaci la tua richiesta. Ti rispondiamo via email con disponibilità e prezzo. Proponici il giorno che ti è più comodo per il ritiro in azienda.</p>
         <div class="prenotazioni-wrapper">
+          <div class="prenotazioni-scelta" role="group" aria-label="Scegli cosa prenotare" hidden>
+            <button type="button" aria-controls="sezione-salumi" aria-pressed="true">Salumi</button>
+            <button type="button" aria-controls="sezione-mezzene-stagionale" aria-pressed="false">Maiale intero o metà</button>
+          </div>
           <div class="prenotazioni-container">
             <div id="sezione-mezzene-stagionale" class="prenotazione-box">
-              <h3>Prenota le Mezzene di Maiale</h3>
-              <p>Qualità superiore per le tue preparazioni casalinghe, disponibili tutto l'anno.</p>
+              <h3>Prenota il maiale intero o a metà</h3>
+              <p>Un maiale intero corrisponde a due mezzene.</p>
               <form id="form-mezzene" class="form-layout" action="https://formsubmit.co/az.agr.guerrini@hotmail.com" method="POST">
                 <div class="form-group"><label for="mezzene-nome">Nome e Cognome</label><input type="text" id="mezzene-nome" name="nome" required></div>
                 <div class="form-group"><label for="mezzene-email">Email</label><input type="email" id="mezzene-email" name="email" required></div>
                 <div class="form-group"><label for="mezzene-telefono">Numero di Telefono</label><input type="tel" id="mezzene-telefono" name="telefono" required></div>
-                <div class="form-group"><label for="mezzene-quantita">Numero di Mezzene</label><input type="number" id="mezzene-quantita" name="quantita" min="1" value="1" required></div>
+                <div class="form-group">
+                  <label for="mezzene-quantita">Quanto vuoi prenotare?</label>
+                  <select id="mezzene-quantita" name="quantita" required>
+                    <option value="Mezzo maiale (1 mezzena)">Mezzo maiale</option>
+                    <option value="Un maiale intero (2 mezzene)" selected>Un maiale intero</option>
+                    <option value="Altra quantità" id="quantita-altra" disabled>Altra quantità</option>
+                  </select>
+                </div>
+                <fieldset id="quantita-personalizzata" class="full-width" hidden disabled>
+                  <legend>Altra quantità</legend>
+                  <div class="form-group">
+                    <label for="maiali-interi">Quanti maiali interi?</label>
+                    <input type="number" id="maiali-interi" name="maiali_interi" min="2" step="1" value="2" required>
+                  </div>
+                  <label><input type="checkbox" id="mezzena-extra" name="mezzo_maiale_aggiuntivo" value="Sì"> Aggiungi mezzo maiale</label>
+                </fieldset>
+                <noscript><p>Per quantità maggiori, indica nelle note quanti maiali interi e quante metà desideri.</p></noscript>
                 <div class="form-group full-width"><label for="mezzene-note">Note o richieste particolari</label><textarea id="mezzene-note" name="note" rows="3"></textarea></div>
+                <p class="form-privacy">Come usiamo i dati della richiesta: <a href="privacy.html">informativa privacy</a>.</p>
                 <button type="submit" class="cta-button submit-button">Invia Prenotazione</button>
               </form>
               <div id="mezzene-conferma" class="form-conferma" style="display:none;">
                 Grazie! La tua prenotazione è stata inviata. Ti ricontatteremo al più presto per tutti i dettagli.
               </div>
             </div>
-            <div class="prenotazione-salumi prenotazione-box">
+            <div id="sezione-salumi" class="prenotazione-salumi prenotazione-box">
               <h3>Richiedi i Nostri Salumi</h3>
               <p>Compila il modulo per richiedere la disponibilità dei nostri salumi artigianali.</p>
               <form id="form-salumi" class="form-layout" action="https://formsubmit.co/az.agr.guerrini@hotmail.com" method="POST">
                 <div class="form-group"><label for="salumi-nome">Nome e Cognome</label><input type="text" id="salumi-nome" name="nome" required></div>
                 <div class="form-group"><label for="salumi-email">Email</label><input type="email" id="salumi-email" name="email" required></div>
                 <div class="form-group"><label for="salumi-telefono">Numero di Telefono</label><input type="tel" id="salumi-telefono" name="telefono" required></div>
-                <h4 class="full-width">Indica la quantità desiderata (in pezzi o kg)</h4>
+                <h4 class="full-width">Indica la quantità per almeno un prodotto (in pezzi o kg)</h4>
                 <div class="form-product-list">
                   <label>Salame Nostrano (pz): <input type="number" min="0" name="qta_salame"></label>
                   <label>Salamine (kg): <input type="number" step="0.1" min="0" name="qta_salamine"></label>
@@ -233,15 +243,16 @@
                   <label>Pancetta (pz): <input type="number" min="0" name="qta_pancetta"></label>
                   <label>Cotechino (pz): <input type="number" min="0" name="qta_cotechino"></label>
                 </div>
-                <button type="submit" class="cta-button submit-button">Invia Richiesta di Prenotazione</button>
+                <p class="form-privacy">Come usiamo i dati della richiesta: <a href="privacy.html">informativa privacy</a>.</p>
+                <p id="salumi-quantita-errore" class="full-width" role="alert" hidden>Indica una quantità maggiore di zero per almeno un prodotto.</p>
+                <button type="submit" class="cta-button submit-button" disabled>Invia Richiesta di Prenotazione</button>
+                <noscript><p>Per richiedere i salumi, <a href="tel:+393338247310">chiama il 333 824 7310</a> oppure attiva JavaScript per usare il modulo.</p></noscript>
               </form>
               <div id="salumi-conferma" class="form-conferma" style="display:none;">
                 Grazie! La tua richiesta è stata inviata. Ti risponderemo al più presto.
               </div>
             </div>
           </div>
-          <button class="scroll-arrow prev" aria-label="Precedente">&lt;</button>
-          <button class="scroll-arrow next" aria-label="Successivo">&gt;</button>
         </div>
       </div>
     </section>
@@ -251,14 +262,16 @@
       <div class="container section-container">
         <div class="text-content">
           <h2 id="section-title-contatti" class="section-title">Contattaci a Bagnolo Mella (BS)</h2>
-          <p>Per informazioni, domande o semplicemente per salutarci. Siamo qui per te.</p>
+          <p>Per il ritiro, chiamaci prima di partire: così ci assicuriamo di essere al punto vendita quando arrivi.</p>
           <div class="contact-info">
             <p><strong>Indirizzo:</strong> Via Poncarale 4, Bagnolo Mella, Brescia, Italia</p>
             <p><strong>Email:</strong> <a href="mailto:az.agr.guerrini@hotmail.com">az.agr.guerrini@hotmail.com</a></p>
-            <p><strong>Telefono:</strong> <a href="tel:3338247310">333 824 7310</a></p>
+            <p><strong>Telefono:</strong> <a href="tel:+393338247310">333 824 7310</a></p>
           </div>
           <div class="map-container">
-            <iframe title="Mappa della posizione dell'Azienda Agricola Guerrini"
+            <p>Per gli orari, <a href="https://www.google.com/maps/search/?api=1&amp;query=Azienda+Agricola+Guerrini+Bagnolo+Mella+3338247310" rel="noreferrer">cerca l’azienda su Google Maps</a>.</p>
+            <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Poncarale+4%2C+25021+Bagnolo+Mella+BS%2C+Italia" rel="noreferrer">Apri le indicazioni stradali</a></p>
+            <iframe hidden title="Mappa della posizione dell'Azienda Agricola Guerrini"
                 data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1177.0529373643246!2d10.162755496373672!3d45.439187473719535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sit!2sit!4v1754334364239!5m2!1sit!2sit"
                 width="100%" height="300" style="border:0;"
                 allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
@@ -271,6 +284,7 @@
             <div class="form-group"><label for="contatti-email">Email</label><input type="email" id="contatti-email" name="email" required></div>
             <div class="form-group full-width"><label for="contatti-oggetto">Oggetto</label><input type="text" id="contatti-oggetto" name="oggetto" required></div>
             <div class="form-group full-width"><label for="contatti-messaggio">Messaggio</label><textarea id="contatti-messaggio" name="messaggio" rows="5" required></textarea></div>
+            <p class="form-privacy">Come usiamo i dati della richiesta: <a href="privacy.html">informativa privacy</a>.</p>
             <button type="submit" class="cta-button submit-button">Invia Messaggio</button>
           </form>
           <div id="contatti-conferma" class="form-conferma" style="display:none;">
@@ -294,7 +308,7 @@
           </div>
           <div class="footer-social">
             <a href="https://www.instagram.com/az.agr.guerrini_official/" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-instagram"></i> Seguici su Instagram
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Seguici su Instagram
             </a>
           </div>
         </div>
@@ -303,7 +317,7 @@
           <div class="footer-links">
             <a href="termini.html">Termini e Condizioni</a> | 
             <a href="privacy.html">Privacy Policy</a> | 
-            <a href="cookie.html">Cookie Policy</a>
+            <a href="cookie.html">Cookie Policy</a> | <button type="button" id="cookie-reopen" aria-controls="cookie-banner" hidden>Preferenze cookie</button>
           </div>
           <p>© 2025 Azienda Agricola Guerrini - Tutti i diritti riservati.</p>
         </div>
@@ -312,13 +326,21 @@
   </footer>
 
   <!-- ======================= COOKIE BANNER ======================= -->
-  <div id="cookie-banner" role="region" aria-label="Informativa cookie">
-    <p>
-      Utilizziamo cookie di terze parti per il funzionamento della mappa e per raccogliere statistiche. Cliccando "Accetto", acconsenti al loro utilizzo. Per saperne di più, leggi la nostra 
-      <a href="cookie.html" target="_blank">Cookie Policy</a>.
+  <section id="cookie-banner" aria-label="Preferenze cookie" hidden>
+    <p>Puoi scegliere se attivare le statistiche di Google Analytics e la mappa di Google.
+      <a href="cookie.html">Informativa cookie</a>
     </p>
-    <button id="cookie-accept-btn">Accetto</button>
-  </div>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-reject">Rifiuta tutti</button>
+      <button type="button" id="cookie-accept">Accetta tutti</button>
+      <button type="button" id="cookie-settings" aria-controls="cookie-options" aria-expanded="false">Personalizza</button>
+    </div>
+    <div id="cookie-options" hidden>
+      <label><input type="checkbox" id="allow-analytics"> Statistiche (Google Analytics)</label>
+      <label><input type="checkbox" id="allow-maps"> Mappa (Google Maps)</label>
+      <button type="button" id="cookie-save">Salva preferenze</button>
+    </div>
+  </section>
 
   <!-- ======================= JAVASCRIPT ======================= -->
   <script src="script.js" defer></script>
