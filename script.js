@@ -78,10 +78,41 @@
     form.querySelector('button[type="submit"]').disabled = false;
   }
 
+  function preventDuplicateSubmissions() {
+    for (const form of document.querySelectorAll('form[action^="https://formsubmit.co/"]')) {
+      const button = form.querySelector('button[type="submit"]');
+      const label = button.textContent;
+      let resetTimer;
+
+      function resetButton() {
+        clearTimeout(resetTimer);
+        resetTimer = undefined;
+        button.disabled = false;
+        button.textContent = label;
+      }
+
+      form.addEventListener("submit", event => {
+        if (event.defaultPrevented) return;
+        if (resetTimer !== undefined) {
+          event.preventDefault();
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Invio in corso…";
+        // Consenti un nuovo tentativo se la navigazione viene interrotta.
+        resetTimer = setTimeout(resetButton, 15000);
+      });
+
+      window.addEventListener("pageshow", resetButton);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initBookingChoice();
     initPorkQuantity();
     initSalumiForm();
+    preventDuplicateSubmissions();
   });
 
 })();   // Fin del IIFE
